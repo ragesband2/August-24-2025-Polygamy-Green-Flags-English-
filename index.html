@@ -1,0 +1,186 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Green Flags</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flags {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .flag {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            height: 80px;
+            width: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flag:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .flag::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        
+        .flag:hover::after {
+            opacity: 1;
+            top: calc(100% + 5px);
+        }
+        
+        .message {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .message:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 600px) {
+            .flags {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .flag {
+                height: 60px;
+                width: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🟢 POLYGAMY GREEN FLAGS 🟢</h1>
+        
+        <div class="flags">
+            <div class="flag" data-text="Consent from all partners" onclick="speak('Consent from all partners')">✅</div>
+            <div class="flag" data-text="Open communication channels" onclick="speak('Open communication channels')">💬</div>
+            <div class="flag" data-text="Emotional maturity required" onclick="speak('Emotional maturity required')">🧠</div>
+            <div class="flag" data-text="Shared responsibility model" onclick="speak('Shared responsibility model')">🤝</div>
+            <div class="flag" data-text="Individual autonomy respected" onclick="speak('Individual autonomy respected')">🗣️</div>
+            <div class="flag" data-text="Transparent boundary setting" onclick="speak('Transparent boundary setting')">🚦</div>
+            <div class="flag" data-text="Community support systems" onclick="speak('Community support systems')">👥</div>
+            <div class="flag" data-text="Legal awareness important" onclick="speak('Legal awareness important')">⚖️</div>
+            <div class="flag" data-text="Conflict resolution skills" onclick="speak('Conflict resolution skills')">🕊️</div>
+            <div class="flag" data-text="Growth mindset essential" onclick="speak('Growth mindset essential')">🌱</div>
+        </div>
+        
+        <div class="message" onclick="speakMessage()">
+            📜 Polyamory isn't about replacing monogamy—it's about expanding love beyond artificial constraints. When society criminalizes consensual adult relationships, it denies human nature's diversity. True freedom means choosing how we love without fear of persecution. Love isn't finite—there are plenty of fish in the sea, and some prefer swimming together rather than alone. Challenge outdated laws that restrict personal freedom and embrace the beauty of multiple loving connections.
+        </div>
+    </div>
+    <script>
+        function speak(text) {
+            // Check if speech synthesis is supported
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Configure voice settings
+                utterance.rate = 0.9;      // Slower rate for better understanding
+                utterance.pitch = 1.0;     // Normal pitch
+                utterance.volume = 1.0;    // Full volume
+                
+                // Try to set a female voice (common for AI assistants)
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => 
+                    voice.name.includes('Female') || 
+                    voice.name.toLowerCase().includes('samantha') ||
+                    voice.lang === 'en-US'
+                );
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                // Speak the text
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Sorry, your browser doesn't support text-to-speech!");
+            }
+        }
+        
+        function speakMessage() {
+            speak("Polyamory isn't about replacing monogamy—it's about expanding love beyond artificial constraints. When society criminalizes consensual adult relationships, it denies human nature's diversity. True freedom means choosing how we love without fear of persecution. Love isn't finite—there are plenty of fish in the sea, and some prefer swimming together rather than alone. Challenge outdated laws that restrict personal freedom and embrace the beauty of multiple loving connections.");
+        }
+        
+        // Load voices after page loads
+        window.addEventListener('load', () => {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.onvoiceschanged = () => {
+                    // Voices loaded successfully
+                };
+            }
+        });
+    </script>
+</body>
+</html>
